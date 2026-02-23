@@ -4,194 +4,219 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>С 23 Февраля, Владик!</title>
+    <!-- Подключаем военные шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
     <style>
-        /* --- СТИЛИ (CSS) --- */
         :root {
-            --primary-color: #4b5320; /* Армейский зеленый */
-            --accent-color: #ffcc00;  /* Золотой */
-            --text-color: #ffffff;
-            --bg-gradient: linear-gradient(135deg, #1a1a1a 0%, #2f3e2f 100%);
+            --bg-color: #1a1f1a;
+            --card-bg: #2b332b;
+            --accent-green: #4caf50;
+            --accent-red: #d32f2f;
+            --text-color: #e0e0e0;
+            --gold: #ffd700;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Arial', sans-serif;
-            background: var(--bg-gradient);
+            background-color: var(--bg-color);
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%233a453a' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            font-family: 'Share Tech Mono', monospace;
             color: var(--text-color);
-            min-height: 100vh;
             display: flex;
-            flex-direction: column;
-            align-items: center;
             justify-content: center;
-            overflow-x: hidden;
-            text-align: center;
-        }
-
-        .container {
+            align-items: center;
+            min-height: 100vh;
             padding: 20px;
-            max-width: 400px;
+        }
+
+        .dossier-card {
+            background: var(--card-bg);
+            border: 2px solid #3a453a;
+            border-radius: 8px;
+            max-width: 500px;
             width: 100%;
-            z-index: 10;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);            overflow: hidden;
         }
 
-        /* Анимация появления */
-        .fade-in {
-            animation: fadeIn 2s ease-in;
+        /* Эффект грифа "Секретно" */
+        .stamp {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            border: 3px solid var(--accent-red);
+            color: var(--accent-red);
+            padding: 5px 10px;
+            font-family: 'Black Ops One', cursive;
+            font-size: 1.2rem;
+            transform: rotate(15deg);
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            mask-image: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E");
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px dashed #3a453a;
+            padding-bottom: 20px;
         }
 
         h1 {
+            font-family: 'Black Ops One', cursive;
             font-size: 2.5rem;
+            color: var(--gold);
+            text-shadow: 2px 2px 0px #000;
             margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--accent-color);
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            line-height: 1.2;
         }
 
-        .badge {
-            font-size: 5rem;
-            margin: 20px 0;
+        .flag-icon {
+            font-size: 3rem;
             display: block;
-            animation: bounce 2s infinite;
+            margin: 10px 0;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
         }
 
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
-            40% {transform: translateY(-20px);}
-            60% {transform: translateY(-10px);}
-        }
-
-        p.message {
+        .message-body {
             font-size: 1.1rem;
             line-height: 1.6;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 15px;
-            border-radius: 10px;
-            backdrop-filter: blur(5px);
-            border: 1px solid rgba(255,255,255,0.2);
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+        .highlight {
+            color: var(--accent-green);
+            font-weight: bold;
         }
 
-        /* Кнопка */
-        .btn {
-            background-color: var(--accent-color);
-            color: #000;
-            border: none;
-            padding: 15px 30px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            border-radius: 50px;
-            cursor: pointer;
-            margin-top: 25px;
-            box-shadow: 0 4px 15px rgba(255, 204, 0, 0.4);
-            transition: transform 0.2s, box-shadow 0.2s;
+        /* Кнопка-приказ */
+        .btn-order {
+            display: block;
             width: 100%;
-        }
-
-        .btn:active {
-            transform: scale(0.95);
-        }
-
-        /* Скрытый блок с подарком */
-        .secret-gift {
-            display: none;
-            margin-top: 20px;
-            padding: 20px;
-            background: #fff;
-            color: #000;
-            border-radius: 15px;
-            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        @keyframes popIn {
-            from { transform: scale(0); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        .gift-title {
-            font-weight: bold;
+            padding: 15px;
+            background: transparent;
+            border: 2px solid var(--accent-green);
+            color: var(--accent-green);
+            font-family: 'Black Ops One', cursive;
             font-size: 1.2rem;
-            color: var(--primary-color);
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            text-align: center;
         }
 
-        /* Конфетти */
-        .confetti {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            background-color: #f00;
-            animation: fall linear forwards;
-            top: -10px;
-            z-index: 1;
+        .btn-order:hover {
+            background: var(--accent-green);
+            color: #000;
+            box-shadow: 0 0 15px var(--accent-green);
         }
 
-        @keyframes fall {
-            to { transform: translateY(100vh) rotate(720deg); }
+        .btn-order::before {
+            content: '🎁';
+            margin-right: 10px;
         }
 
+        /* Скрытый блок с приказом */
+        .secret-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+            background: #111;
+            margin-top: 20px;
+            border-left: 4px solid var(--gold);
+        }
+
+        .secret-content.revealed {
+            max-height: 200px;
+            padding: 20px;
+            animation: scanline 1s linear infinite;
+        }
+        .order-text {
+            color: var(--gold);
+            font-size: 1.2rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .order-number {
+            display: block;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        @keyframes scanline {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 100%; }
+        }
+
+        /* Адаптив для мобильных */
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            .dossier-card { padding: 20px; }
+        }
     </style>
 </head>
 <body>
 
-    <div class="container fade-in">
-        <div class="badge">🫡</div>
-        <h1>С 23 Февраля!</h1>
+    <div class="dossier-card">
+        <div class="stamp">Top Secret</div>
         
-        <p class="message">
-            Владик, поздравляю тебя с Днем Защитника Отечества! 🇷🇺<br><br>
-            Желаю тебе быть сильным, как танк, быстрым, как истребитель, и чтобы все твои жизненные миссии проходили успешно!<br>
-        </p>
+        <div class="header">
+            <span class="flag-icon">🇷🇺</span>
+            <h1>С 23 Февраля,<br>Владик!</h1>
+            <div style="font-size: 2rem;">🫡</div>
+        </div>
 
-        <button class="btn" onclick="revealGift()">Получить секретный приказ</button>
+        <div class="message-body">
+            <p>Владик, поздравляю тебя с <span class="highlight">Днем Защитника Отечества!</span></p>
+            <br>
+            <p>Желаю тебе быть <span class="highlight">сильным, как танк</span>, быстрым, как истребитель, и чтобы все твои жизненные миссии проходили успешно!</p>
+        </div>
 
-        <div id="gift" class="secret-gift">
-            <div class="gift-tiраtle">🎁 ПРИКАЗ №1</div>
-            <p>По приезду поговорить по рации<br>
+        <button class="btn-order" onclick="revealOrder()">
+            Получить секретный приказ
+        </button>
+
+        <div class="secret-content" id="secretBox">            <span class="order-number">ПРИКАЗ №1</span>
+            <div class="order-text">
+                ПО ПРИЕЗДУ<br>
+                ПОГОВОРИТЬ ПО РАЦИИ
+            </div>
+            <div style="text-align: center; margin-top: 10px; font-size: 1.5rem;">📻</div>
         </div>
     </div>
 
     <script>
-        /* --- СКРИПТЫ (JS) --- */
-        
-        function revealGift() {
-            // Показываем подарок
-            const giftDiv = document.getElementById('gift');
-            giftDiv.style.display = 'block';
+        function revealOrder() {
+            const box = document.getElementById('secretBox');
+            const btn = document.querySelector('.btn-order');
             
-            // Меняем текст кнопки
-            const btn = document.querySelector('.btn');
-            btn.textContent = "Ура! Принято!";
-            btn.style.backgroundColor = "#4CAF50"; // Зеленый цвет
-            btn.style.color = "white";
-
-            // Запускаем салют
-            startConfetti();
-        }
-
-        function startConfetti() {
-            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#00ffff', '#ff00ff'];
-            
-            for (let i = 0; i < 100; i++) {
-                const confetti = document.createElement('div');
-                confetti.classList.add('confetti');
+            if (!box.classList.contains('revealed')) {
+                box.classList.add('revealed');
+                btn.innerHTML = "Приказ получен ✓";
+                btn.style.borderColor = "#ffd700";
+                btn.style.color = "#ffd700";
                 
-                // Случайные свойства
-                confetti.style.left = Math.random() * 100 + 'vw';
-                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
-                confetti.style.opacity = Math.random();
-                
-                document.body.appendChild(confetti);
-
-                // Удаляем конфетти после анимации, чтобы не грузить браузер
-                setTimeout(() => {
-                    confetti.remove();
-                }, 5000);
+                // Звук (опционально, можно убрать если мешает)
+                // const audio = new Audio('path_to_sound.mp3');
+                // audio.play();
             }
         }
     </script>
